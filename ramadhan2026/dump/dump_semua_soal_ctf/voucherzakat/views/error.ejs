@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<section class="form-wrap">
+  <div class="form-card">
+    <h2><%= code %> - <%= title %></h2>
+    <p class="form-note"><%= message %></p>
+    <div class="cta-row">
+      <a class="btn btn-soft" href="/">Kembali ke Beranda</a>
+      <% if (currentUser) { %>
+        <a class="btn btn-primary" href="/dashboard">Ke Dashboard</a>
+      <% } else { %>
+        <a class="btn btn-primary" href="/login">Login</a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

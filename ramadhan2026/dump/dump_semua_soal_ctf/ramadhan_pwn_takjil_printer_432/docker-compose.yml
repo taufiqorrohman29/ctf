@@ -1,0 +1,9 @@
+services:
+  takjil-printer:
+    build: .
+    container_name: ramadhan_takjil_printer_432
+    restart: unless-stopped
+    ports:
+      - "432:432"
+    environment:
+      - PORT=432

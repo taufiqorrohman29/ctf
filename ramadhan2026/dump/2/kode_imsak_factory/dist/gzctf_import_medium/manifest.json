@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "format": "GZCTF-GAME",
+  "exportedAt": "2026-02-28T18:30:22Z",
+  "exporterVersion": "kode-imsak-factory-1.0",
+  "game": {
+    "id": 0,
+    "title": "Ramadhan CTF - Kode Imsak [MEDIUM]"
+  },
+  "statistics": {
+    "challengeCount": 1,
+    "divisionCount": 1,
+    "totalFlags": 1,
+    "totalFiles": 1,
+    "totalFileSize": 14208
+  }
+}

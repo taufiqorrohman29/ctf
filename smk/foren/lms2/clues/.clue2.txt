@@ -1,0 +1,4 @@
+Kata kunci kedua:
+hidden
+
+Tidak semua file langsung terlihat jika kamu hanya memakai ls biasa.

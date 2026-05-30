@@ -1,0 +1,7 @@
+services:
+  imsak_blindpwn:
+    build: .
+    container_name: imsak_blindpwn
+    ports:
+      - "214:214"
+    restart: unless-stopped

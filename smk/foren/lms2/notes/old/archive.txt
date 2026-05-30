@@ -1,0 +1,4 @@
+Arsip lama:
+
+Beberapa peserta terlalu cepat membuka semua file satu per satu.
+Padahal command pencarian jauh lebih efisien.

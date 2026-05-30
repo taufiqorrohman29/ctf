@@ -1,0 +1,4 @@
+Quick triage note:
+- suspicious download seen before host shutdown
+- file name looked like review_update.dat
+- no full disk image available

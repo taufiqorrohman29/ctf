@@ -1,0 +1,26 @@
+services:
+  takjil-voucher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ramadhanctf-takjil-voucher-572
+    restart: unless-stopped
+    ports:
+      - "572:572"
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: "572"
+      DB_PATH: /app/data/takjil_voucher.db
+      SESSION_COOKIE_NAME: tv_session
+      APP_SECRET: ramadhanctf_super_secret_change_me
+      PLAYER_USERNAME: player
+      PLAYER_PASSWORD: ramadhan123
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: S3cureAdmin!R4madhan2026
+      FLAG: RAMADHANCTF{v0ucher_nya_kamu_kok_aku_bisa_liat}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:572/login', timeout=2)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

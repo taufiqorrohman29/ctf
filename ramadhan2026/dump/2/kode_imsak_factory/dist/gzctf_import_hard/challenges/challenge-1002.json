@@ -1,0 +1,41 @@
+{
+  "id": 1002,
+  "title": "Kode Imsak (Hard)",
+  "content": "Aplikasi jadwal imsak ini terkunci.\\n\\nTugasmu: analisis binary, pahami mekanisme validasi, lalu submit flag yang benar.\\nBinary berjalan lokal: `chmod +x kode_imsak && ./kode_imsak`",
+  "category": "Reverse",
+  "type": "StaticAttachment",
+  "enabled": false,
+  "scoring": {
+    "original": 450,
+    "minRate": 0.2,
+    "difficulty": 7.0
+  },
+  "limits": {
+    "submission": 0,
+    "deadline": null
+  },
+  "flags": {
+    "disableBloodBonus": false,
+    "enableTrafficCapture": false,
+    "template": null,
+    "static": [
+      {
+        "value": "RAMADHANCTF{1m54k_c0d3_s4hur_0n_t1m3}",
+        "attachment": null
+      }
+    ]
+  },
+  "attachment": {
+    "type": "Local",
+    "hash": "ed4d9fc1c67391f471871f0bc0342a3c5237deefa8c21a5b39c50c719fafab08",
+    "fileName": "kode_imsak",
+    "fileSize": 14328,
+    "remoteUrl": null
+  },
+  "hints": [
+    "Ada anti-analysis runtime yang mempengaruhi hasil validasi.",
+    "Round transformasi lebih dari satu dan bisa ada dependency antar-byte.",
+    "Bangun script inverse dari konstanta, bukan brute force."
+  ],
+  "container": null
+}

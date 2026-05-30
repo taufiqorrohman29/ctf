@@ -1,0 +1,4 @@
+Kata kunci pertama:
+find
+
+Gunakan command Linux untuk mencari file penting.

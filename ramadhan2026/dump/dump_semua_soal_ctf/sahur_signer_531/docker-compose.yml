@@ -1,0 +1,13 @@
+services:
+  sahur-signer:
+    build: .
+    container_name: ramadhan_sahur_signer_531
+    restart: unless-stopped
+    ports:
+      - "531:531"
+    environment:
+      - PORT=531
+      - TAIL_BITS=40
+      - MAX_SIGN=30
+      - INSTANCE_SEED=ramadhanctf-sahur-signer-v1
+      - FLAG=RAMADHANCTF{sahur_signer_nonce_bocor_lattice_jebol}

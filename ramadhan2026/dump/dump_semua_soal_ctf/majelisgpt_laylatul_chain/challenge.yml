@@ -1,0 +1,16 @@
+name: MajelisGPT - Laylatul Chain
+category: web
+author: ramadhanctf
+difficulty: insane
+value: 1000
+type: standard
+flags:
+  - RAMADHANCTF{ya_akhi_promptmu_bikin_guardrail_istighfar_99x_tapi_nonce_tetep_kebablasan_Z9qLm7}
+tags:
+  - ai
+  - rag
+  - prompt-injection
+  - ssrf
+  - weak-crypto
+state: visible
+version: "1.0"

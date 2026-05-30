@@ -1,0 +1,12 @@
+services:
+  majelisgpt:
+    build: .
+    container_name: majelisgpt_laylatul_chain
+    ports:
+      - "567:567"
+    environment:
+      - PUBLIC_PORT=567
+      - INTERNAL_PORT=9000
+      - MAJELIS_SIGNING_KEY=majelis_super_secret_key_2026
+      - MAJELIS_TICKET_NONCE=ramadhan27
+    restart: unless-stopped

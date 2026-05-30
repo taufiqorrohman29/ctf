@@ -1,0 +1,29 @@
+name: BukaPuasa Notes - Import Menu Rahasia
+category: Web
+value: 550
+type: dynamic
+state: visible
+version: "1.0"
+
+description: |
+  BukaPuasa Notes punya fitur import menu dari URL partner resmi.
+  Katanya aman karena role-based dan validasi domain ketat.
+  Kamu user biasa. Coba buktikan seberapa aman platform ini.
+
+connection_info: http://<PUBLIC_IP>:4374
+
+flags:
+  - RAMADHANCTF{b10_404_j4d1_3d1t0r_ssrf_7001_jw7_999_ngabubur1t}
+
+tags:
+  - mass-assignment
+  - ssrf
+  - jwt
+
+hints:
+  - content: Cek endpoint update profile. Semua field benar-benar aman?
+    cost: 60
+  - content: Domain validation yang cuma cek string bisa ditipu.
+    cost: 90
+  - content: Kalau JWT secret bocor, role admin tinggal dipalsukan.
+    cost: 120

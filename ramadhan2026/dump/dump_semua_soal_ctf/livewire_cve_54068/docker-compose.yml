@@ -1,0 +1,26 @@
+services:
+  web:
+    image: composer:2
+    container_name: livewire54068
+    restart: unless-stopped
+    user: "33:33"
+    read_only: true
+    working_dir: /app
+    environment:
+      LOG_CHANNEL: stderr
+      SESSION_DRIVER: cookie
+      CACHE_STORE: array
+      VIEW_COMPILED_PATH: /tmp/views
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+      - /app/storage:rw,noexec,nosuid,size=64m,uid=33,gid=33,mode=0775
+    volumes:
+      - ./:/app:ro
+    command: sh -lc "mkdir -p /tmp/views /app/storage/framework/views /app/storage/framework/cache/data /app/storage/framework/sessions /app/storage/logs && php artisan serve --host=0.0.0.0 --port=446"
+    ports:
+      - "446:446"

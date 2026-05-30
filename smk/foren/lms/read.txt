@@ -1,0 +1,10 @@
+[CASE FILE]
+
+Sebuah flashdisk ditemukan di lab komputer.
+
+Beberapa tindakan telah dilakukan oleh orang lain sebelum kamu datang.
+
+Tugasmu:
+Tentukan langkah yang BENAR dalam menangani bukti digital.
+
+Flag ada di dalam file yang menunjukkan tindakan yang tepat.

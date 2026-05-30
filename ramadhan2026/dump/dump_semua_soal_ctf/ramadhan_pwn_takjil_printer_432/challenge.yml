@@ -1,0 +1,16 @@
+name: Takjil Printer
+author: Ramadhan CTF
+category: Pwn
+difficulty: medium
+description: |
+  Mesin curhat digital ini kebanyakan ngomong.
+  Hati-hati, format string bukan tempat curhat.
+value: 400
+type: dynamic
+flags:
+  - RAMADHANCTF{format_string_bukan_tempat_curhat_bang}
+files:
+  - dist/chall
+connection_info: nc <host> 432
+state: visible
+version: "1.0"

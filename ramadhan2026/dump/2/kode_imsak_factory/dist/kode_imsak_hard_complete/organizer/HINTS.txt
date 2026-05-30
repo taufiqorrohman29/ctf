@@ -1,0 +1,8 @@
+Hint 1:
+Fokus pada transformasi payload 24 byte setelah prefix RAMADHANCTF{.
+
+Hint 2:
+Validasi utama bukan satu tahap; cek urutan permutasi, XOR, rotasi, dan penjumlahan byte.
+
+Hint 3:
+Perilaku runtime bisa berubah saat environment/debug condition tertentu aktif.

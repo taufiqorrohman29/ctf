@@ -1,0 +1,6 @@
+Draft report:
+
+Investigator yang baik harus:
+- menemukan file yang relevan
+- memperhatikan file tersembunyi
+- memeriksa metadata

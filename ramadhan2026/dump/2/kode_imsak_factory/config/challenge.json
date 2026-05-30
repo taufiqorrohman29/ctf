@@ -1,0 +1,41 @@
+{
+  "flag": "RAMADHANCTF{1m54k_c0d3_s4hur_0n_t1m3}",
+  "prefix": "RAMADHANCTF{",
+  "payload_length": 24,
+  "variants": {
+    "medium": {
+      "rng_seed": 20260301,
+      "seed_base": 66,
+      "seed_debug_xor": 90,
+      "mul_const": 31,
+      "round_delta": 17,
+      "rot_mod": 5,
+      "rot_bias": 0,
+      "rounds": 1,
+      "enable_chain": false,
+      "enable_round_shuffle": false,
+      "enable_env_check": false,
+      "env_seed_xor": 0,
+      "enable_timing_guard": false,
+      "timing_threshold_ns": 250000000,
+      "timing_seed_xor": 0
+    },
+    "hard": {
+      "rng_seed": 20260599,
+      "seed_base": 115,
+      "seed_debug_xor": 193,
+      "mul_const": 47,
+      "round_delta": 29,
+      "rot_mod": 7,
+      "rot_bias": 2,
+      "rounds": 2,
+      "enable_chain": true,
+      "enable_round_shuffle": true,
+      "enable_env_check": true,
+      "env_seed_xor": 166,
+      "enable_timing_guard": true,
+      "timing_threshold_ns": 160000000,
+      "timing_seed_xor": 92
+    }
+  }
+}

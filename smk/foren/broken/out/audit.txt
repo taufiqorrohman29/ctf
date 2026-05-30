@@ -1,0 +1,23 @@
+Foremost version 1.5.7 by Jesse Kornblum, Kris Kendall, and Nick Mikus
+Audit File
+
+Foremost started at Thu Apr 16 22:22:45 2026
+Invocation: foremost -i broken.img -o out 
+Output directory: /mnt/hgfs/shared_folder/ctf/smk/foren/broken/out
+Configuration file: /etc/foremost.conf
+------------------------------------------------------------------
+File: broken.img
+Start: Thu Apr 16 22:22:45 2026
+Length: 2 MB (2097152 bytes)
+ 
+Num	 Name (bs=512)	       Size	 File Offset	 Comment 
+
+0:	00001024.zip 	      302 B 	     524288 	 
+Finish: Thu Apr 16 22:22:45 2026
+
+1 FILES EXTRACTED
+	
+zip:= 1
+------------------------------------------------------------------
+
+Foremost finished at Thu Apr 16 22:22:45 2026

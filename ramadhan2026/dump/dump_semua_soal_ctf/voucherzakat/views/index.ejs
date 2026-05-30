@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <article class="panel">
+    <div class="panel-body">
+      <h1>Distribusi Voucher Zakat Fitrah Digital</h1>
+      <p class="subtitle">
+        Platform internal untuk verifikasi mustahik, audit batch penyaluran, dan preview template voucher sebelum distribusi.
+        Akses admin dibatasi untuk amil resmi.
+      </p>
+
+      <ul class="hero-list">
+        <li>Validasi penerima berbasis wilayah RT/RW.</li>
+        <li>Riwayat voucher tersimpan per batch Ramadhan.</li>
+        <li>Template voucher bisa dipreview sebelum dicetak.</li>
+      </ul>
+
+      <div class="cta-row">
+        <% if (currentUser) { %>
+          <a class="btn btn-primary" href="/dashboard">Masuk Dashboard</a>
+        <% } else { %>
+          <a class="btn btn-primary" href="/register">Buat Akun User</a>
+          <a class="btn btn-soft" href="/login">Login</a>
+        <% } %>
+      </div>
+    </div>
+  </article>
+
+  <aside class="panel">
+    <div class="panel-body">
+      <h2 class="panel-title">Ringkasan Program</h2>
+      <p class="panel-subtitle">Data agregat distribusi minggu ke-2 Ramadhan.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <small>Total Mustahik</small>
+          <strong><%= stats.totalMustahik %></strong>
+        </div>
+        <div class="stat-card">
+          <small>Voucher Disalurkan</small>
+          <strong><%= stats.totalVoucherDisalurkan %></strong>
+        </div>
+        <div class="stat-card">
+          <small>Progress Kampanye</small>
+          <strong><%= stats.campaignProgress %></strong>
+        </div>
+      </div>
+
+      <div class="badge-row">
+        <span class="badge">Audit Internal</span>
+        <span class="badge">Sesuai Syariah</span>
+        <span class="badge">Batch Terenkripsi</span>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<%- include('partials/footer') %>

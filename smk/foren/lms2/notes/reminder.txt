@@ -1,0 +1,6 @@
+Pengingat untuk investigator junior:
+
+1. Jangan panik melihat banyak folder.
+2. Selalu cek posisi kerja lebih dulu.
+3. Gunakan ls -lah untuk melihat isi folder dengan jelas.
+4. Jika perlu mencari file, gunakan command yang tepat.

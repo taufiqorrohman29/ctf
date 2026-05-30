@@ -1,0 +1,13 @@
+services:
+  bukapuasa-notes-import-hard:
+    container_name: bukapuasa_notes_import_hard
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "4374:4374"
+    environment:
+      - PUBLIC_HOST=0.0.0.0
+      - PUBLIC_PORT=4374
+      - FLAG=RAMADHANCTF{b10_404_j4d1_3d1t0r_ssrf_7001_jw7_999_ngabubur1t}

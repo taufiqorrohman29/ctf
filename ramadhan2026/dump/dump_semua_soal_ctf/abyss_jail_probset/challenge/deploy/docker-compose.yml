@@ -1,0 +1,18 @@
+services:
+  abyss-jail:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: abyss-jail
+    ports:
+      - "342:342"
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    restart: unless-stopped

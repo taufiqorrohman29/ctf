@@ -1,0 +1,33 @@
+name: Hilal Roots
+category: Cryptography
+author: Ramadhan CTF Committee
+difficulty: medium
+value: 300
+type: static
+flags:
+  - RAMADHANCTF{ramadhan_root_26work}
+files:
+  - dist/chall.txt
+  - dist/README_player.txt
+state: hidden
+version: "1.0"
+description: |
+  Hilal terlihat jelas, tapi isi langitnya masih tersembunyi.
+
+  Kami mengenkripsi sebuah pesan dengan RSA:
+    c = m^e mod N
+
+  Kamu tahu format flag selalu:
+    RAMADHANCTF{...}
+
+  Kamu juga tahu panjang bagian plaintext yang belum diketahui.
+  Sisanya, cari sendiri.
+tags:
+  - rsa
+  - coppersmith
+  - sagemath
+hints:
+  - cost: 50
+    content: Jika sebagian plaintext diketahui dan sisanya cukup pendek, coba cari small root polynomial modulo N.
+  - cost: 80
+    content: SageMath punya helper `small_roots` untuk kasus Coppersmith univariate.

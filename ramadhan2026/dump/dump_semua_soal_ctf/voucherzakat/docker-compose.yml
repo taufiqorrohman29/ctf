@@ -1,0 +1,10 @@
+services:
+  voucherzakat:
+    build: .
+    container_name: voucherzakat
+    ports:
+      - "23:3000"
+      - "18080:3000"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production

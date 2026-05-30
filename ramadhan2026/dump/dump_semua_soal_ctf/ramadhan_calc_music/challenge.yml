@@ -1,0 +1,16 @@
+name: Kalkulator Tarawih
+category: web
+author: ramadhanctf
+difficulty: insane
+value: 1000
+type: standard
+flags:
+  - RAMADHANCTF{h3k3r_s3jati_ng3h3k_p4k3_k4lkul4t0r}
+tags:
+  - calculator
+  - ssti
+  - jinja2
+  - waf
+files: []
+state: visible
+version: "2.0"

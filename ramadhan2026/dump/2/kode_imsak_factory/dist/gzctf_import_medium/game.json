@@ -1,0 +1,29 @@
+{
+  "title": "Ramadhan CTF - Kode Imsak [MEDIUM]",
+  "summary": "Reverse challenge: bongkar verifier kode imsak dan temukan flag yang valid.",
+  "content": "Challenge ini berisi binary verifier jadwal imsak yang sudah stripped.\\n\\nFormat flag: `RAMADHANCTF{...}`.\\nLakukan reverse engineering untuk merekonstruksi payload valid.",
+  "hidden": false,
+  "practiceMode": true,
+  "acceptWithoutReview": true,
+  "teamMemberCountLimit": 5,
+  "containerCountLimit": 3,
+  "startTime": "2026-03-01T18:30:22Z",
+  "endTime": "2026-03-08T18:30:22Z",
+  "divisions": [
+    {
+      "name": "Public",
+      "inviteCode": null,
+      "defaultPermissions": [
+        "All"
+      ],
+      "challengeConfig": [
+        {
+          "challengeId": 1001,
+          "permissions": [
+            "All"
+          ]
+        }
+      ]
+    }
+  ]
+}

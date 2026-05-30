@@ -1,0 +1,29 @@
+Hint 1:
+Mulailah dari DNS. Cari domain yang terlihat tidak biasa dibanding traffic normal lainnya.
+
+Hint 2:
+Salah satu workstation finance melakukan akses HTTP ke domain invoice eksternal.
+
+Hint 3:
+Perhatikan HTTP POST setelah halaman login invoice dibuka.
+
+Hint 4:
+File yang diunduh korban bukan PDF, walaupun konteksnya invoice.
+
+Hint 5:
+Export object HTTP bisa membantu melihat isi file yang diunduh.
+
+Hint 6:
+Beaconing biasanya terlihat dari request yang berulang dengan interval konsisten.
+
+Hint 7:
+User-Agent malware terlihat seperti komponen Windows, tetapi domain tujuannya bukan Microsoft.
+
+Hint 8:
+Setelah C2 memberi task, perhatikan DNS query yang muncul dari host korban.
+
+Hint 9:
+Subdomain pada upload.filesync-api.net berisi potongan data yang harus digabungkan.
+
+Hint 10:
+Data final menggunakan encoding base64. Jika gagal decode, cek padding.

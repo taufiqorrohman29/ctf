@@ -1,0 +1,35 @@
+name: "Abyss Jail: grep nangis, sed nyengir"
+author: "RAMADHANCTF-DEV"
+category: "Pwn"
+description: |
+  Notes service ini kelihatan sederhana, tapi satu bug tidak pernah datang sendirian.
+
+  Tujuanmu:
+  1) dapetin interactive shell,
+  2) baca `flag.txt` di shell terbatas.
+
+  Service:
+  `nc {HOST} 342`
+
+  File attachment:
+  - abyss_jail
+
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  minimum: 100
+  decay: 20
+
+flags:
+  - "RAMADHANCTF{b1nsh_k3jeb4k_gr3p_nang1s_sed_nyengir}"
+
+tags:
+  - pwn
+  - heap
+  - format-string
+  - jail
+
+state: visible
+version: "1.0"
+connection_info: "nc {HOST} 342"

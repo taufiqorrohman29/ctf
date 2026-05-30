@@ -1,0 +1,117 @@
+openapi: 3.0.3
+info:
+  title: Qiyam Ledger Public API
+  version: 1.0.0
+servers:
+  - url: http://localhost:126
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: service health
+  /api/register:
+    post:
+      summary: Register a user account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required: [username, password]
+      responses:
+        '200':
+          description: registration success
+  /api/login:
+    post:
+      summary: Login and receive access token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required: [username, password]
+      responses:
+        '200':
+          description: jwt token
+  /api/profile/theme:
+    patch:
+      summary: Update theme personalization
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                theme:
+                  type: object
+      responses:
+        '200':
+          description: updated theme
+  /api/report:
+    post:
+      summary: Submit URL report for moderator fetch
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                url:
+                  type: string
+              required: [url]
+      responses:
+        '200':
+          description: queued report id
+  /api/report/{id}:
+    get:
+      summary: Check report result
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: report details
+  /admin/export:
+    get:
+      summary: Export report summary (admin only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: tpl
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: rendered export
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,0 +1,28 @@
+name: Sahur Signer
+author: Ramadhan CTF Committee
+category: Cryptography
+difficulty: medium
+description: |
+  Sahur Signer tampak biasa, tapi noncenya terlalu dermawan.
+  Kamu bisa meminta signature berkali-kali lewat service remote.
+
+  Pulihkan private key ECDSA, lalu kirim ke service.
+value: 400
+type: dynamic
+flags:
+  - RAMADHANCTF{sahur_signer_nonce_bocor_lattice_jebol}
+connection_info: nc <host> 531
+files:
+  - dist/README_player.txt
+tags:
+  - ecdsa
+  - lattice
+  - sagemath
+  - fpylll
+state: hidden
+version: "1.0"
+hints:
+  - cost: 50
+    content: Nonce tidak sepenuhnya rahasia. Perhatikan field hint.
+  - cost: 80
+    content: Bentuk persamaan ECDSA menjadi HNP lalu selesaikan dengan lattice (CVP/LLL).

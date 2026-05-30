@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin
+
+# TODO: harden /api/voucher/preview parameter before production.

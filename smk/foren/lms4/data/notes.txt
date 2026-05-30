@@ -1,0 +1,4 @@
+Investigator note:
+
+Do not rely on file names.
+Always verify using hash.

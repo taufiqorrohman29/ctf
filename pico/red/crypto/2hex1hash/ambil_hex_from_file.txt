@@ -1,0 +1,2 @@
+fastcool
+xxd -p -c 256 md5_data1 > hex1

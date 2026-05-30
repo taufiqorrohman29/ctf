@@ -1,0 +1,31 @@
+name: imsak_blindpwn
+category: pwn
+author: Panitia RamadhanCTF
+difficulty: insane
+value: 500
+type: standard
+connection_info: nc <host> 214
+description: |
+  Service cuma ngasih dua nasib:
+  - "OK" kalau stack utuh.
+  - koneksi putus kalau kamu salah.
+
+  Ambil flag dari /home/ctf/flag.txt.
+flags:
+  - RAMADHANCTF{aku_bukan_jago_pwn_cuma_jago_ngetes_crash}
+tags:
+  - blind-pwn
+  - stack-canary
+  - rop
+  - seccomp
+files:
+  - dist/imsak_blindpwn
+  - dist/libc.so.6
+  - dist/ld-linux-x86-64.so.2
+hints:
+  - content: Output minim bukan berarti gak ada oracle.
+    cost: 100
+  - content: Perhatikan model proses: fork, bukan exec.
+    cost: 150
+  - content: execve gak membantu di sini.
+    cost: 200

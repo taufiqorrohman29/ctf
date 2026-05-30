@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %> | Voucher Zakat</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container inner">
+        <a class="brand" href="/">
+          <span class="brand-mark">☪</span>
+          <span class="brand-text">
+            <strong>Voucher Zakat</strong>
+            <span>Panel Distribusi Ramadhan</span>
+          </span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Beranda</a>
+
+          <% if (currentUser) { %>
+            <a href="/dashboard" class="<%= currentPath === '/dashboard' ? 'active' : '' %>">Dashboard</a>
+
+            <% if (currentUser.role === 'admin') { %>
+              <a href="/admin" class="<%= currentPath.startsWith('/admin') ? 'active' : '' %>">Admin</a>
+            <% } %>
+
+            <form method="post" action="/logout" style="display:inline">
+              <button type="submit">Logout (<%= currentUser.username %>)</button>
+            </form>
+          <% } else { %>
+            <a href="/login" class="<%= currentPath === '/login' ? 'active' : '' %>">Masuk</a>
+            <a href="/register" class="<%= currentPath === '/register' ? 'active' : '' %>">Daftar</a>
+          <% } %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="container">

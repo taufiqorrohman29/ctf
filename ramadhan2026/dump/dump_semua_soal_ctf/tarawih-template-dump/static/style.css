@@ -1,0 +1,126 @@
+@import url("https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@700&family=Outfit:wght@300;500;700&display=swap");
+
+:root {
+  --bg-deep: #071a16;
+  --bg-mid: #0f2a24;
+  --bg-light: #1a3a30;
+  --text-main: #f8edd3;
+  --text-soft: #dcc89a;
+  --accent: #eab86f;
+  --line: rgba(234, 184, 111, 0.32);
+  --card: rgba(9, 30, 24, 0.58);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  font-family: "Outfit", "Trebuchet MS", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 12% 15%, rgba(234, 184, 111, 0.2) 0, transparent 40%),
+    radial-gradient(circle at 80% 82%, rgba(55, 106, 86, 0.38) 0, transparent 34%),
+    linear-gradient(140deg, var(--bg-deep), var(--bg-mid) 45%, var(--bg-light));
+  overflow: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+}
+
+body::before {
+  inset: 0;
+  background-image:
+    radial-gradient(circle, rgba(255, 248, 220, 0.22) 1px, transparent 1.4px),
+    radial-gradient(circle, rgba(255, 248, 220, 0.14) 1px, transparent 1.3px);
+  background-size: 90px 90px, 130px 130px;
+  background-position: 0 0, 45px 30px;
+  opacity: 0.32;
+}
+
+body::after {
+  width: 36vmax;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: -18vmax;
+  right: -10vmax;
+  background: radial-gradient(circle, rgba(247, 215, 154, 0.24), rgba(247, 215, 154, 0));
+  filter: blur(12px);
+  animation: moonDrift 10s ease-in-out infinite alternate;
+}
+
+.hero {
+  width: min(88vw, 760px);
+  padding: clamp(2.3rem, 7vw, 5rem);
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(150deg, var(--card), rgba(12, 39, 31, 0.25));
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px rgba(255, 241, 213, 0.1);
+  backdrop-filter: blur(4px);
+  animation: cardRise 760ms cubic-bezier(0.18, 0.84, 0.3, 1.08) both;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Aref Ruqaa Ink", "Times New Roman", serif;
+  font-size: clamp(2.2rem, 7.5vw, 4.8rem);
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+  text-shadow:
+    0 0 18px rgba(234, 184, 111, 0.24),
+    0 6px 22px rgba(0, 0, 0, 0.44);
+}
+
+p {
+  margin: 1rem 0 0;
+  color: var(--text-soft);
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  letter-spacing: 0.03em;
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes moonDrift {
+  from {
+    transform: translateY(0) translateX(0);
+  }
+  to {
+    transform: translateY(10px) translateX(-14px);
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    width: min(92vw, 760px);
+    padding: 2rem 1.2rem;
+    border-radius: 16px;
+  }
+
+  p {
+    letter-spacing: 0.01em;
+  }
+}

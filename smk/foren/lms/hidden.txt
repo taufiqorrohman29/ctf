@@ -1,0 +1,11 @@
+You rushed too fast.
+
+A real investigator always preserves evidence first.
+
+untuk flag susun dengan susunan 
+
+jam ditemukanya flashdisk
+flag pada wrong_actions.txt
+flag pada correct_actions.txt
+
+formatnya (Jam_wrong_correct)

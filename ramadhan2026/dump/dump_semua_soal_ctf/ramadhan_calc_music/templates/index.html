@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Ramadhan</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+  <main class="page" role="main" aria-label="Kalkulator web">
+    <section class="calc-card" aria-label="Kalkulator biasa">
+      <header class="calc-head">
+        <p class="eyebrow">Kalkulator Harian</p>
+        <h1>Kalkulator</h1>
+      </header>
+
+      <section class="screen-wrap" aria-live="polite">
+        <p id="formula" class="formula">0</p>
+        <output id="screen" class="screen">0</output>
+      </section>
+
+      <section class="keypad" aria-label="Tombol kalkulator">
+        <button type="button" class="key key-soft" data-action="clear">AC</button>
+        <button type="button" class="key key-soft" data-action="delete">DEL</button>
+        <button type="button" class="key key-soft" data-value="(">(</button>
+        <button type="button" class="key key-op" data-value="/">/</button>
+
+        <button type="button" class="key" data-value="7">7</button>
+        <button type="button" class="key" data-value="8">8</button>
+        <button type="button" class="key" data-value="9">9</button>
+        <button type="button" class="key key-op" data-value="*">x</button>
+
+        <button type="button" class="key" data-value="4">4</button>
+        <button type="button" class="key" data-value="5">5</button>
+        <button type="button" class="key" data-value="6">6</button>
+        <button type="button" class="key key-op" data-value="-">-</button>
+
+        <button type="button" class="key" data-value="1">1</button>
+        <button type="button" class="key" data-value="2">2</button>
+        <button type="button" class="key" data-value="3">3</button>
+        <button type="button" class="key key-op" data-value="+">+</button>
+
+        <button type="button" class="key key-soft" data-value=")">)</button>
+        <button type="button" class="key" data-value="0">0</button>
+        <button type="button" class="key" data-value=".">.</button>
+        <button type="button" class="key key-eq" data-action="equal">=</button>
+      </section>
+    </section>
+
+    <section class="music-panel" aria-label="Pemutar musik">
+      <button id="music-toggle" class="music-btn" type="button" aria-pressed="false">
+        Play Music
+      </button>
+      <p id="music-status" class="music-status">musik mati</p>
+      <audio id="bg-music" preload="none" src="https://i.top4top.io/m_3711o88h51.mp3"></audio>
+    </section>
+  </main>
+</body>
+</html>

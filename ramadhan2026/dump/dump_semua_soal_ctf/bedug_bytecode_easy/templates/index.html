@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bedug Bytecode</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card" role="main">
+    <p class="eyebrow">RAMADHANCTF</p>
+    <h1>Bedug Bytecode</h1>
+    <p class="lead">Masukkan program emoji untuk membunyikan irama bedug digital.</p>
+
+    <form id="run-form" autocomplete="off">
+      <label for="program">Program Emoji</label>
+      <textarea id="program" name="program" rows="4" placeholder="contoh: 🥁🕋🌙✅"></textarea>
+      <div class="actions">
+        <button type="submit">Jalankan</button>
+        <button type="button" id="clear-btn" class="ghost">Bersihkan</button>
+      </div>
+    </form>
+
+    <section class="panel">
+      <p><strong>Status:</strong> <span id="status">menunggu input</span></p>
+      <p><strong>Output:</strong> <code id="output">-</code></p>
+      <p><strong>Pesan:</strong> <span id="message">-</span></p>
+      <p><strong>Flag:</strong> <code id="flag">-</code></p>
+    </section>
+
+    <details>
+      <summary>Daftar opcode yang diizinkan</summary>
+      <p id="opcodes">loading...</p>
+    </details>
+  </main>
+
+  <script src="{{ url_for('static', filename='vm.js') }}"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

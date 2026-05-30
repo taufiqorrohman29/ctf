@@ -1,0 +1,78 @@
+# ==========================
+# CTF Repository .gitignore
+# ==========================
+
+# 1. Compiled Binaries & Object Files
+*.o
+*.obj
+*.so
+*.a
+*.dll
+*.exe
+*.out
+*.app
+*.class
+
+# 2. Large Artifacts & Dumps
+*.raw
+*.bin
+*.dmp
+*.mem
+*.img
+*.iso
+*.ova
+*.vmdk
+*.qcow2
+
+# 3. Archives & Compressed Files
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.bz2
+
+# 4. Wordlists & Dictionaries
+rockyou.txt
+wordlists/
+wordlist/
+*.dict
+
+# 5. Reverse Engineering & Binary Extraction
+*.idb
+*.i64
+*.til
+*.nam
+.ida/
+*.ghidra
+*.rep
+*.gz
+core
+core.*
+peda-session*
+.gdb_history
+.radare2_history
+pwndbg-*
+gef-*
+.Xauthority
+
+# 6. Web & Databases
+*.sqlite
+*.db
+*.sql
+*.log
+node_modules/
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# 7. OS Generated
+.DS_Store
+Thumbs.db
+.Trash-*
+
+# (Opsional) Jika Anda ingin selalu mempush folder source atau script buatan Anda khusus,
+# Anda bisa mengecualikannya dari ignore (misalnya !script.py)

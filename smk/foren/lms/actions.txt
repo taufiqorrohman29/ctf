@@ -1,0 +1,9 @@
+Langkah yang benar:
+
+1. Catat waktu dan lokasi penemuan
+2. Catat siapa yang menemukan
+3. Amankan barang bukti
+4. Jangan mengubah isi flashdisk
+5. Dokumentasikan semua tindakan
+
+FLAG: correct_analysis

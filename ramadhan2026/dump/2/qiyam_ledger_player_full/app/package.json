@@ -1,0 +1,15 @@
+{
+  "name": "qiyam-ledger-app",
+  "version": "1.0.0",
+  "description": "RamadhanCTF web challenge app service",
+  "main": "src/index.js",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "ejs": "3.1.10",
+    "express": "4.21.2",
+    "jsonwebtoken": "9.0.2",
+    "pg": "8.13.3",
+    "redis": "4.7.0"
+  }
+}

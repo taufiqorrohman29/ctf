@@ -1,0 +1,1 @@
+RAMADHANCTF{format_string_bukan_tempat_curhat_bang}

@@ -1,0 +1,41 @@
+{
+  "id": 1001,
+  "title": "Kode Imsak (Medium)",
+  "content": "Aplikasi jadwal imsak ini terkunci.\\n\\nTugasmu: analisis binary, pahami mekanisme validasi, lalu submit flag yang benar.\\nBinary berjalan lokal: `chmod +x kode_imsak && ./kode_imsak`",
+  "category": "Reverse",
+  "type": "StaticAttachment",
+  "enabled": false,
+  "scoring": {
+    "original": 300,
+    "minRate": 0.3,
+    "difficulty": 4.8
+  },
+  "limits": {
+    "submission": 0,
+    "deadline": null
+  },
+  "flags": {
+    "disableBloodBonus": false,
+    "enableTrafficCapture": false,
+    "template": null,
+    "static": [
+      {
+        "value": "RAMADHANCTF{1m54k_c0d3_s4hur_0n_t1m3}",
+        "attachment": null
+      }
+    ]
+  },
+  "attachment": {
+    "type": "Local",
+    "hash": "4600e007d473646d2dbc87321b6940a24f8bb893d9c9c1e60cd775460241009e",
+    "fileName": "kode_imsak",
+    "fileSize": 14208,
+    "remoteUrl": null
+  },
+  "hints": [
+    "Fokus ke transformasi payload 24 byte.",
+    "Periksa urutan permutasi, XOR, rotate, lalu penjumlahan byte.",
+    "Verifier punya jalur decoy, jangan berhenti di fungsi pertama."
+  ],
+  "container": null
+}

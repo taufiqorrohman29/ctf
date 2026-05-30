@@ -1,0 +1,7 @@
+Recovered transfer note
+
+Archive ID: BT-2026-07
+Status: Partial recovery complete
+
+Flag:
+CyberKits{carving_zip_note_forensic_easy}

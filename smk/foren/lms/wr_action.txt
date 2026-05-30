@@ -1,0 +1,10 @@
+Daftar tindakan yang SALAH:
+
+- Membuka file langsung
+- Mengedit file di flashdisk
+- Menghapus file mencurigakan
+- Menjalankan program dari flashdisk
+
+Ini semua dapat merusak bukti.
+
+flag kedua: wrongway

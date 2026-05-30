@@ -1,0 +1,19 @@
+name: Qiyam Ledger
+category: Web Exploitation
+author: RamadhanCTF Team
+description: |
+  Aplikasi donasi Ramadhan dengan fitur report URL moderator.
+  Diberikan full source attachment (non-blackbox).
+  Ambil flag dari environment production challenge.
+value: 500
+type: dynamic
+flags:
+  - RAMADHANCTF{ya_allah_admin_moga_sering_lolos_finalist_ctf_aamiin_7f3a9c_x0r42_uaf19_ssti77}
+tags:
+  - web
+  - prototype-pollution
+  - ssrf
+  - jwt
+  - ssti
+state: visible
+version: "1.0"

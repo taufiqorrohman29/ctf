@@ -1,0 +1,4 @@
+Kata kunci ketiga:
+metadata
+
+Gunakan stat untuk melihat informasi penting dari file.

@@ -1,0 +1,15 @@
+1. Apa IP address workstation korban?
+2. Apa hostname workstation korban?
+3. Apa domain phishing pertama yang diakses korban?
+4. Apa IP address server phishing?
+5. Endpoint halaman login palsu apa yang diakses korban?
+6. Endpoint tempat kredensial dikirim adalah apa?
+7. Email akun yang bocor adalah apa?
+8. Password yang bocor adalah apa?
+9. Nama file mencurigakan yang diunduh korban adalah apa?
+10. Apa MIME type dari file yang diunduh korban?
+11. Apa domain C2 yang digunakan malware?
+12. Apa User-Agent yang digunakan malware saat beaconing?
+13. Berapa interval beaconing malware?
+14. Task apa yang diberikan C2 kepada malware?
+15. Apa final flag yang berhasil direkonstruksi dari DNS exfiltration?

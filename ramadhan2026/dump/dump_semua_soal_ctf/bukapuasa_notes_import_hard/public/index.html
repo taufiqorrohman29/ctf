@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BukaPuasa Notes - Import Menu Rahasia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <main class="container">
+      <header class="hero card">
+        <p class="kicker">RAMADHAN NIGHT BUILD</p>
+        <h1>BukaPuasa Notes</h1>
+        <p class="subtitle">Cozy app, chaotic security. Import menu partner, update profil, dan cek status sesi kamu.</p>
+        <div class="badge-row">
+          <span class="badge">Hard Web Challenge</span>
+          <span class="badge">Port 4374</span>
+          <span class="badge">Version 1.7.4</span>
+        </div>
+      </header>
+
+      <section class="grid">
+        <article class="card panel">
+          <h2>Register</h2>
+          <form id="register-form" class="form">
+            <label>Username</label>
+            <input name="username" placeholder="contoh: jamaah_1337" required />
+            <label>Password</label>
+            <input type="password" name="password" placeholder="min 6 chars" required />
+            <label>Display Name</label>
+            <input name="displayName" placeholder="contoh: Akang Kolak 404" />
+            <button type="submit">Create Account</button>
+          </form>
+        </article>
+
+        <article class="card panel">
+          <h2>Login</h2>
+          <form id="login-form" class="form">
+            <label>Username</label>
+            <input name="username" placeholder="username" required />
+            <label>Password</label>
+            <input type="password" name="password" placeholder="password" required />
+            <button type="submit">Login</button>
+          </form>
+          <button id="logout-btn" class="ghost">Logout</button>
+          <p class="tiny">Akun demo: <code>guest_jamaah / guest12345</code></p>
+        </article>
+
+        <article class="card panel wide">
+          <h2>Update Profile (Legacy Merge)</h2>
+          <form id="profile-form" class="form">
+            <label>Payload JSON</label>
+            <textarea name="payload" rows="8">{
+  "displayName": "Editor Senja",
+  "bio": "si paling import menu",
+  "role": "editor",
+  "city": "Bandung",
+  "favMenu": "Es Buah 7001"
+}</textarea>
+            <button type="submit">PUT /api/profile</button>
+          </form>
+        </article>
+
+        <article class="card panel wide">
+          <h2>Import Menu Partner</h2>
+          <form id="import-form" class="form">
+            <label>URL Partner</label>
+            <input
+              name="url"
+              value="https://bukapuasa-notes.id/menu/today"
+              placeholder="https://bukapuasa-notes.id/menu/today"
+              required
+            />
+            <button type="submit">POST /api/import</button>
+          </form>
+        </article>
+
+        <article class="card panel action-row">
+          <button id="me-btn">GET /me</button>
+          <button id="flag-btn">GET /admin/flag-hard</button>
+          <button id="changelog-btn" class="ghost">GET /api/changelog</button>
+        </article>
+
+        <article class="card panel output">
+          <div class="output-head">
+            <h2>Response Console</h2>
+            <button id="clear-output" class="ghost">Clear</button>
+          </div>
+          <pre id="output">Ready. Start from register/login.</pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

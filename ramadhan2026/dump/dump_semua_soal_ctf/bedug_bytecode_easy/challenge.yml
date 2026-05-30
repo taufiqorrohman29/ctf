@@ -1,0 +1,15 @@
+name: Bedug Bytecode
+category: misc
+author: ramadhanctf
+difficulty: easy
+value: 100
+type: standard
+flags:
+  - RAMADHANCTF{bedug_bytecode_gampang_tapi_gacor}
+tags:
+  - web
+  - misc
+  - emoji
+  - vm
+state: visible
+version: "1.0"

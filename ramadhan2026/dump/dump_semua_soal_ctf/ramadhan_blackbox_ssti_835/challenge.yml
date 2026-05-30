@@ -1,0 +1,16 @@
+name: SSTI Sahur Blackbox
+author: Ramadhan CTF
+category: Web
+difficulty: medium-hard
+description: |
+  Netcat service blackbox dengan prompt minimalis (`>>`).
+  Peserta harus menyusun template Jinja2 melalui protokol command panjang
+  (`AUTH`, `MODE`, `PUSH`, `LOCK`, `RENDER`) lalu bypass blacklist naif.
+value: 500
+type: dynamic
+flags:
+  - RAMADHANCTF{congrats_kamu_menang_melawan_blacklist_anak_magang}
+files: []
+connection_info: nc <host> 835
+state: visible
+version: "1.0"

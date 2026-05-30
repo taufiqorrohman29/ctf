@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+
+<section class="form-wrap">
+  <div class="form-card">
+    <h2>Daftar Akun Mustahik/Relawan</h2>
+    <p class="form-note">Gunakan username sederhana. Akun ini tidak memiliki akses admin.</p>
+
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/register">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" value="<%= formValue.username %>" placeholder="contoh: relawan_01" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" minlength="6" required />
+      </div>
+
+      <button class="btn btn-primary" type="submit">Daftar & Masuk</button>
+    </form>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

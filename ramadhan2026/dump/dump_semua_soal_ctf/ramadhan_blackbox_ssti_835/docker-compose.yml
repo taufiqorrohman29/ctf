@@ -1,0 +1,9 @@
+services:
+  ssti-sahur-blackbox:
+    build: .
+    container_name: ramadhan_ssti_blackbox_835
+    restart: unless-stopped
+    ports:
+      - "835:835"
+    environment:
+      - PORT=835
